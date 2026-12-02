@@ -33,3 +33,9 @@ ex6_results/
 !assignment3/data/news_articles.csv
 assignment3/outputs/
 assignment3/.deepeval/
+
+# HTML exports (keep locally, not in git)
+*.html
+
+# Week 9 course data
+Week9/data/

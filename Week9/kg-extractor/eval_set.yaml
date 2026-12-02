@@ -1,0 +1,103 @@
+# Evaluation set: six short paragraphs about AI research, each with hand-written reference triples.
+# Relations use the ontology names, but scoring only checks the entity pair (as in notebook 9.2).
+# The paragraphs use pronouns ("It", "he"), generic references ("the model", "the company") and
+# short names ("Hinton"), and some entities appear in several paragraphs, so entity resolution matters.
+
+paragraphs:
+  - id: transformer
+    text: >-
+      The Transformer was introduced in the paper Attention Is All You Need in 2017.
+      The paper was written by Ashish Vaswani and Noam Shazeer, who worked at Google Brain.
+      The Transformer architecture is based on self-attention instead of recurrence.
+      The model was trained on the WMT 2014 dataset for machine translation.
+    reference:
+      - [Transformer, introduced_in, Attention Is All You Need]
+      - [Ashish Vaswani, authored, Attention Is All You Need]
+      - [Noam Shazeer, authored, Attention Is All You Need]
+      - [Ashish Vaswani, works_at, Google Brain]
+      - [Noam Shazeer, works_at, Google Brain]
+      - [Transformer, based_on, self-attention]
+      - [Transformer, trained_on, WMT 2014]
+
+  - id: bert
+    text: >-
+      BERT was developed by Jacob Devlin and his colleagues at Google in 2018.
+      It is based on the encoder of the Transformer.
+      BERT was trained on English Wikipedia and the BooksCorpus dataset.
+      Google is headquartered in Mountain View, California.
+    reference:
+      - [Jacob Devlin, developed, BERT]
+      - [Google, developed, BERT]
+      - [Jacob Devlin, works_at, Google]
+      - [BERT, based_on, Transformer]
+      - [BERT, trained_on, English Wikipedia]
+      - [BERT, trained_on, BooksCorpus]
+      - [Google, located_in, Mountain View]
+
+  - id: openai
+    text: >-
+      OpenAI was founded in 2015 by Sam Altman, Elon Musk and Ilya Sutskever, among others.
+      The company is based in San Francisco.
+      OpenAI developed GPT-3, a large language model based on the Transformer.
+      GPT-3 was trained on the Common Crawl dataset.
+      Its successor, GPT-4, was also built by OpenAI.
+    reference:
+      - [Sam Altman, founded, OpenAI]
+      - [Elon Musk, founded, OpenAI]
+      - [Ilya Sutskever, founded, OpenAI]
+      - [OpenAI, located_in, San Francisco]
+      - [OpenAI, developed, GPT-3]
+      - [GPT-3, based_on, Transformer]
+      - [GPT-3, trained_on, Common Crawl]
+      - [OpenAI, developed, GPT-4]
+
+  - id: alexnet
+    text: >-
+      AlexNet was developed by Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton at the University of Toronto.
+      The network was trained on the ImageNet dataset.
+      It is a convolutional neural network.
+      ImageNet was created by Fei-Fei Li, a professor at Stanford University.
+    reference:
+      - [Alex Krizhevsky, developed, AlexNet]
+      - [Ilya Sutskever, developed, AlexNet]
+      - [Geoffrey Hinton, developed, AlexNet]
+      - [Alex Krizhevsky, works_at, University of Toronto]
+      - [Ilya Sutskever, works_at, University of Toronto]
+      - [Geoffrey Hinton, works_at, University of Toronto]
+      - [AlexNet, trained_on, ImageNet]
+      - [AlexNet, based_on, convolutional neural network]
+      - [Fei-Fei Li, developed, ImageNet]
+      - [Fei-Fei Li, works_at, Stanford University]
+
+  - id: turing
+    text: >-
+      Geoffrey Hinton received the Turing Award in 2018 together with Yann LeCun and Yoshua Bengio.
+      In 2013 Hinton joined Google.
+      LeCun was the Chief AI Scientist at Meta, and he developed convolutional neural networks.
+      Bengio founded Mila, a research institute located in Montreal.
+    reference:
+      - [Geoffrey Hinton, received, Turing Award]
+      - [Yann LeCun, received, Turing Award]
+      - [Yoshua Bengio, received, Turing Award]
+      - [Geoffrey Hinton, works_at, Google]
+      - [Yann LeCun, works_at, Meta]
+      - [Yann LeCun, developed, convolutional neural network]
+      - [Yoshua Bengio, founded, Mila]
+      - [Mila, located_in, Montreal]
+
+  - id: deepmind
+    text: >-
+      DeepMind was founded in London by Demis Hassabis, Shane Legg and Mustafa Suleyman.
+      Google acquired the company in 2014, and DeepMind became part of Google.
+      DeepMind developed AlphaGo, which is based on reinforcement learning.
+      Hassabis received the Nobel Prize in Chemistry in 2024 for AlphaFold, another model built by DeepMind.
+    reference:
+      - [Demis Hassabis, founded, DeepMind]
+      - [Shane Legg, founded, DeepMind]
+      - [Mustafa Suleyman, founded, DeepMind]
+      - [DeepMind, located_in, London]
+      - [DeepMind, part_of, Google]
+      - [DeepMind, developed, AlphaGo]
+      - [AlphaGo, based_on, reinforcement learning]
+      - [Demis Hassabis, received, Nobel Prize in Chemistry]
+      - [DeepMind, developed, AlphaFold]

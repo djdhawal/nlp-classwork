@@ -1,0 +1,29 @@
+# All settings for the text-to-knowledge-graph extractor (Exercise 9). Paths are relative to this file.
+
+llm:
+  host: "http://localhost:11434"
+  model: "gemma4:e2b-mlx"       # the week 9 chat model; any Ollama model that follows a JSON schema works
+  temperature: 0.0
+  num_ctx: 8192
+  max_tokens: 1200              # per reply
+  keep_alive: "30m"             # keep the model loaded between calls
+  think: null                   # false for thinking models (qwen3); null = do not send the flag
+  max_retries: 1                # repair rounds: a rejected triple goes back to the model once
+
+spacy:
+  model: "en_core_web_sm"
+
+data:
+  eval_set: "eval_set.yaml"     # 6 paragraphs + hand-written reference triples
+  cache: "data/extractions.json"  # LLM results per paragraph; delete it to extract again
+
+neo4j:                          # stretch only: docker compose up -d (docker-compose.yml in this folder)
+  uri: "bolt://localhost:7687"  # NEO4J_URI / NEO4J_USER / NEO4J_PASSWORD environment variables win
+  user: "neo4j"
+  password: "neo4j1234!"        # local demo default
+
+# Applied on top of the settings above when running on Google Colab (detected automatically).
+# MLX models only run on Macs, so Colab uses a Linux model tag on its GPU.
+colab:
+  llm.model: "qwen3:8b"
+  llm.think: false

@@ -1,0 +1,59 @@
+# Week 9 config: knowledge graphs, GraphRAG and graph memory on a local Ollama model (no cloud).
+
+ollama:
+  url: "http://localhost:11434"
+  models:
+    - "gemma4:e2b-mlx"          # the chat model for extraction, summaries, Text2Cypher and answers (same as weeks 7 and 8)
+  num_ctx: 8192                 # context window for the Ollama calls
+
+embeddings:
+  model: "sentence-transformers/all-mpnet-base-v2"   # same model as week 6, so vectors are comparable
+  dims: 768
+
+rag:                            # 9.5 GraphRAG: the HotpotQA sample built in week 6 (rag_common.py, week6/config.yaml)
+  week6_dir: "../week6"         # where rag_common.py and week6/config.yaml live
+  n_questions: 10               # answerable questions: the first N of the shared week 6 sample of 15 (set 15 for all)
+  n_distractors: 40             # extra non-gold paragraphs indexed next to the 2 gold ones per question (0 = gold only)
+  random_seed: 42
+  top_k: 3                      # paragraphs per vector search (the week 6 setting)
+  graph_hops: 2                 # GraphRAG local search: neighbourhood size around the matched entities
+  max_triples: 40               # GraphRAG local search: triples put in the prompt
+  triples_cache: "/tmp/week9_graphrag_triples.json"      # 9.5 re-uses extraction results; delete to re-extract
+  summaries_cache: "/tmp/week9_graphrag_summaries.json"  # 9.5 community summaries
+
+neo4j:                          # 9.4: docker compose up -d (docker-compose.yml in this folder)
+  uri: "bolt://localhost:7687"
+  user: "neo4j"
+  password: "neo4j1234!"        # local demo default; override with the NEO4J_PASSWORD environment variable
+
+spacy:
+  model: "en_core_web_sm"
+
+google_kg:
+  service_url: "https://kgsearch.googleapis.com/v1/entities:search"
+  default_query: "Vincent van Gogh"
+  result_limit: 10
+
+kg_llm:
+  demo_data: "data/ai_researchers.json"   # 7 short paragraphs + reference triples (9.2) + the graph loaded into Neo4j (9.4)
+  # spaCy entity types kept as graph nodes (9.2): numeric/temporal types are excluded as noise
+  entity_types:
+    - PERSON
+    - ORG
+    - GPE
+    - LOC
+    - WORK_OF_ART
+    - EVENT
+    - PRODUCT
+    - FAC
+
+ontology:
+  domain: "Medical Research"
+
+ontology_extraction:            # 9.3: ontology-guided extraction on HotpotQA paragraphs
+  n_passages: 12                # paragraphs to extract from (gold paragraphs of the first questions)
+  max_retries: 1                # retries with the validator's error as feedback
+  triples_cache: "/tmp/week9_ontology_triples.json"
+
+memory:                         # 9.7: graph memory from scratch
+  store_path: "/tmp/week9_graph_memory.json"

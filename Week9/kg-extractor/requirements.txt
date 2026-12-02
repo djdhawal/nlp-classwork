@@ -1,0 +1,10 @@
+# Python 3.10+
+ollama>=0.5            # the LLM extractor (JSON schema output)
+spacy>=3.7             # dependency-parse extractor; then: python -m spacy download en_core_web_sm
+pydantic>=2
+pyyaml
+pandas
+networkx
+pyvis>=0.3.2           # force-directed graph (vis-network) for the app and the notebook
+streamlit>=1.50           # st.iframe, width="stretch"
+neo4j>=5               # stretch only: Text-to-Cypher
